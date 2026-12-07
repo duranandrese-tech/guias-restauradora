@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen Odontología Restauradora</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: serio y tranquilo, como un examen escrito.
+   IDEA: la hoja de examen universitaria: enunciado numerado y espacio para escribir.
+   PICTURE: la propia hoja; al entregar, cada respuesta queda al lado de la respuesta ideal.
+   COLOUR and TYPE: blanco, tinta casi negra, rosa mucosa #c8375a, verde petróleo #0e5a5e; Archivo + Atkinson.
+   LAYOUT: una columna de 760px, partes por semana, barra de entrega fija al pie. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121416);--ink:light-dark(#16181b,#eef0f2);--mute:light-dark(#5d646b,#9aa3ab);--card:light-dark(#f6f3f4,#1c1f22);--line:light-dark(#e4dde0,#2c3135);--rose:light-dark(#c8375a,#ff7896);--teal:light-dark(#0e5a5e,#5fc4c4);--ok:light-dark(#1d7a46,#5fd18f);--mid:light-dark(#a66400,#f2b24c);--bad:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 160px}
+h1{font:800 clamp(28px,5vw,40px)/1.05 Archivo,sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0 8px}
+.rules ul{margin:6px 0 0;padding-left:20px}
+h2{font:800 22px/1.2 Archivo,sans-serif;margin:34px 0 4px;color:var(--teal)}
+.qq{border-bottom:1px solid var(--line);padding:20px 0}
+.qh{display:flex;gap:12px;align-items:baseline}
+.n{font:800 20px Archivo,sans-serif;color:var(--rose);flex:none;width:2ch}
+.qt{font:600 19px/1.35 Archivo,sans-serif;margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--mute);margin:4px 0 8px 2ch;padding-left:12px}
+textarea{display:block;width:100%;min-height:110px;font:16px/1.5 "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+textarea[readonly]{background:var(--card)}
+.ideal{display:none;margin-top:12px;border-left:4px solid var(--teal);padding:4px 0 4px 14px}
+.done .ideal{display:block}
+.ideal h3{font:700 14px "Atkinson Hyperlegible";color:var(--teal);margin:0 0 6px}
+.ideal ul,.ideal ol{margin:0;padding-left:20px}.ideal p{margin:4px 0}.note{font-size:14px;color:var(--mute)}
+.grade{display:none;gap:8px;flex-wrap:wrap;margin-top:12px}.done .grade{display:flex}
+.g{flex:1 1 120px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Atkinson Hyperlegible";cursor:pointer}
+.g[aria-pressed=true][data-v="1"]{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.g[aria-pressed=true][data-v=".5"]{background:var(--mid);border-color:var(--mid);color:var(--bg)}
+.g[aria-pressed=true][data-v="0"]{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px)}
+.fi{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stat{flex:1 1 200px;color:var(--mute);font-size:15px}.stat b{color:var(--ink);font:800 20px Archivo,sans-serif}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;font:700 16px "Atkinson Hyperlegible";cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.warn{background:var(--rose);color:#fff}
+.hide{display:none}
+#copyBox{width:100%;min-height:160px;margin-top:10px}
+.weak{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:20px}
+.weak h3{font:800 18px Archivo,sans-serif;margin:0 0 6px}
+@media(max-width:600px){.btn{flex:1 1 100%}}
+</style></head><body>
+<div class="wrap">
+<h1>Examen de práctica: Odontología Restauradora</h1>
+<p class="sub">Semanas 9 a 15 · 20 preguntas · 20 puntos</p>
+<div class="rules"><b>Instrucciones</b><ul>
+<li>Responde sin mirar tus apuntes, como en el examen real.</li>
+<li>Escribe tus respuestas en cada recuadro. Se guardan en este navegador mientras avanzas.</li>
+<li>Si no te sabes una, toca <b>Ver respuesta</b> debajo de esa pregunta (intenta primero sin mirar).</li>
+<li>Cuando termines, toca <b>Entregar examen</b>. Verás la respuesta ideal debajo de cada una y podrás calificarte: correcta 1 punto, incompleta 0.5, incorrecta 0.</li>
+<li>Al final, <b>Otro examen</b> te arma uno nuevo con preguntas distintas del mismo temario.</li></ul></div>
+<div id="exam"></div>
+<div id="after" class="hide" style="margin-top:28px">
+<div id="weak" class="weak hide"></div>
+<p style="margin-top:20px"><button class="btn alt" id="copy">Copiar mis respuestas</button></p>
+<p class="note" id="copyMsg">Para enviárselas a alguien y que las corrija.</p>
+<textarea id="copyBox" class="hide" readonly></textarea>
+</div>
+</div>
+<div class="foot"><div class="fi">
+<span class="stat" id="stat"></span>
+<button class="btn" id="submit">Entregar examen</button>
+<button class="btn warn hide" id="sure">Sí, entregar</button>
+<button class="btn alt hide" id="cancel">Seguir respondiendo</button>
+<button class="btn alt hide" id="again">Repetir este examen</button>
+<button class="btn hide" id="reset">Otro examen</button>
+</div></div>
+<script>
+{
+const Q=[
+// ===== SEMANA 9: AISLAMIENTO =====
+{w:9,t:"¿Qué es?",q:"¿Qué es el aislamiento absoluto?",a:`<p>Técnica odontológica que utiliza un <b>dique de goma</b> para separar uno o más dientes del resto de la cavidad oral durante un procedimiento clínico.</p><p>Logra control de fluidos orales, campo libre de contaminación, retracción de tejidos blandos, evita el paso accidental de instrumental y disminuye el tiempo de trabajo.</p>`},
+{w:9,t:"Mencione",q:"Mencione seis ventajas del aislamiento absoluto.",a:`<ul><li>Protección contra <b>aspiración y deglución</b> de instrumentos.</li><li>Protección infecciosa del paciente, asistente y odontólogo.</li><li>Campo de trabajo aséptico.</li><li>Secado absoluto.</li><li>Retracción y protección de tejidos blandos.</li><li>Mejor campo visual.</li><li>Control de hemorragia (la tensión del dique produce isquemia en la encía).</li><li>Mejora la calidad, ahorra tiempo, aspectos físicos y psicológicos.</li></ul><p class="note">Son 12 en total; con seis bien explicadas está completa.</p>`},
+{w:9,t:"Mencione",q:"Mencione las desventajas o riesgos del aislamiento absoluto.",a:`<ol><li>Limitación de la respiración.</li><li>Angustia en pacientes aprensivos (epilepsia).</li><li>Reacciones alérgicas.</li><li>Aspiración y deglución de grapas mal afianzadas.</li><li>Fracturas del esmalte y alteración del cemento radicular.</li><li>Lesiones reversibles en tejidos blandos (lengua, mejilla o encía atrapadas por la grapa).</li></ol>`},
+{w:9,t:"Mencione",q:"Mencione los materiales e instrumental esenciales para el aislamiento absoluto.",a:`<p>Eyector de saliva, hilo dental, lubricante, servilleta, <b>dique de goma</b>, <b>grapas (clamps)</b>, <b>arco de Young</b> y <b>perforador de dique</b> (Ainsworth o Ivory).</p><p class="note">Complementos: barrera gingival, espátula de punta roma, tijera, Wedjets y cuñas elásticas.</p>`},
+{w:9,t:"Describa",q:"Describa el dique de goma: composición, tamaños, grosores y almacenamiento.",a:`<ul><li><b>Látex natural</b> (Hevea brasiliensis y Ficus elástica): hidrocarburos del caucho 30–35%, agua 60–65%, proteínas/lípidos/carbohidratos 1%, inorgánicos 0.5%.</li><li>Tamaños: <b>5"×5" y 6"×6"</b>.</li><li>5 grosores: delgado 0.13–0.18 mm, medio 0.18–0.23, fuerte 0.23–0.29, extrafuerte 0.29–0.34, especial fuerte 0.34–0.39 mm.</li><li>Guardar <b>lejos del calor</b> (envejece y se vuelve quebradizo); usar antes de <b>seis meses</b> desde su fabricación.</li></ul>`},
+{w:9,t:"Caso clínico",q:"Paciente refiere alergia al látex y necesita una restauración con aislamiento absoluto. ¿Qué dique utiliza y qué características tiene?",a:`<p>Un <b>dique libre de látex, de vinilo</b>. Es 100% libre de látex, sin talco ni polvo, se adapta bien al cuello del diente y resiste el desgaste igual que el dique natural.</p>`},
+{w:9,t:"Describa",q:"Mencione las partes de una grapa (clamp) y su clasificación según el material.",a:`<ul><li><b>Partes:</b> estribo (arco) distal, brazo vestibular y brazo lingual.</li><li><b>Partes de los brazos:</b> aleta central, aleta anterior, entalladura, perforación, mejilla y puntos de contacto.</li><li><b>Según el material:</b> acero cromado, acero con alto contenido de policarbono y plástico.</li></ul>`},
+{w:9,t:"Explique",q:"¿Cómo debe quedar colocada una grapa? ¿Qué pasa si es muy grande o muy pequeña?",a:`<ul><li>El arco de la grapa va hacia la cara <b>distal</b> del diente.</li><li>Correcta: contacta el diente en <b>cuatro puntos</b>.</li><li>Muy <b>grande</b>: lesiona los tejidos blandos.</li><li>Muy <b>pequeña</b>: no capta la superficie del diente y queda inestable.</li></ul>`},
+{w:9,t:"Mencione",q:"Mencione los usos del hilo dental en el aislamiento absoluto.",a:`<ul><li>Antes del aislamiento: evaluar la presión de los contactos proximales.</li><li>Ayuda al paso del dique interproximalmente.</li><li>Promueve la invaginación del dique en el surco.</li><li>Estabiliza el aislamiento con ataduras.</li></ul>`},
+{w:9,t:"Explique",q:"¿Cuál es la diferencia entre aislamiento absoluto y relativo?",a:`<p>El <b>absoluto</b> usa dique de goma, grapa y arco, y separa por completo el diente del medio bucal. El <b>relativo</b> usa elementos absorbentes (rollos de algodón) y eyector de saliva, pero <b>no evita la humedad del aire espirado</b> por el paciente.</p>`},
+{w:9,t:"Describa",q:"Describa el arco para aislamiento y mencione tres tipos.",a:`<p>Dispositivo en forma de <b>U</b> con pequeñas garras que mantienen el dique bajo tensión, para retraer labios y mejillas. Su curvatura central indica la posición: la <b>parte cóncava hacia el dique</b>.</p><p>Tipos: <b>arco de Young</b> (metálico), <b>Nygaard-Ostby</b> (plástico), <b>plegable de Sauber</b>; también Insti-dam y Hand-dam.</p>`},
+{w:9,t:"¿Qué es?",q:"¿Qué son los Wedjets y qué se controla al final del aislamiento?",a:`<p><b>Wedjets:</b> cordón estabilizador elástico que sujeta el dique <b>sin grapas</b>, sobre todo en dientes anteriores.</p><p><b>Control global:</b> A) filtración, B) adaptación de la grapa al diente, C) ubicación del arco respecto a la cara del paciente. El sellado final se hace pasando hilo por los contactos e invirtiendo los bordes del dique con aire.</p>`},
+// ===== SEMANA 10: RESTAURACIONES DIRECTAS =====
+{w:10,t:"¿Qué es?",q:"¿Qué es una restauración?",a:`<p>Es el relleno que se coloca dentro o alrededor de una preparación para <b>devolver al diente su función, forma y estética</b>.</p>`},
+{w:10,t:"Clasificación",q:"Clasifique las cavidades según su localización (Black) y su extensión.",a:`<ul><li><b>Clase I:</b> hoyos y fisuras.</li><li><b>Clase II:</b> caras proximales de premolares y molares.</li><li><b>Clase III:</b> caras proximales de anteriores sin compromiso del ángulo incisal.</li><li><b>Clase IV:</b> proximales de anteriores <b>con</b> compromiso del ángulo incisal.</li><li><b>Clase V:</b> tercio gingival (cervical) de vestibular o lingual.</li><li><b>Clase VI:</b> bordes incisales y vértices de cúspides.</li></ul><p><b>Extensión:</b> simples (1 superficie), compuestas (2), complejas (más de 2).</p>`},
+{w:10,t:"Indique",q:"Indique en orden los tiempos operatorios de una preparación cavitaria.",a:`<ol><li>Maniobras previas</li><li>Apertura</li><li>Conformación (contorno, resistencia, profundidad, conveniencia, extensión final)</li><li>Extirpación de tejidos deficientes</li><li>Protección dentinopulpar</li><li>Retención o anclaje</li><li>Terminación de paredes</li><li>Limpieza</li></ol>`},
+{w:10,t:"Clasificación",q:"¿Cómo se clasifican las cavidades según su finalidad y su etiología?",a:`<ul><li><b>Finalidad:</b> terapéutica, estética, preventiva, protésica y mixta.</li><li><b>Etiología:</b> preparación de hoyos y fisuras, y preparación de superficies lisas.</li></ul>`},
+{w:10,t:"Mencione",q:"Mencione los requisitos de la forma de resistencia.",a:`<ol><li>Inclinación conveniente de las paredes.</li><li>Regularidad en toda su extensión.</li><li><b>Esmalte sostenido por dentina.</b></li><li>Ángulo cavosuperficial cercano a <b>90°</b>, con grosor suficiente para resistir los cambios del material y las fuerzas masticatorias.</li></ol><p class="note">También: ángulos internos redondeados y piso plano perpendicular a las fuerzas.</p>`},
+{w:10,t:"Explique",q:"Describa el protocolo clínico de una restauración con resina compuesta.",a:`<ol><li>Aislamiento absoluto y limpieza.</li><li>Detector de caries <b>15 s</b>, lavar 15 s; retirar dentina infectada con fresas de grano fino o curetas.</li><li>Clorhexidina al <b>2% por 30 s</b>; protección dentinopulpar.</li><li>Grabado y adhesivo.</li><li>Resina con <b>técnica incremental</b> (capas de ~2 mm) para reducir el <b>factor C</b> de contracción.</li><li><b>Glicerina</b> líquida para eliminar la capa inhibida por oxígeno.</li><li>Acabado y pulido: 80 → 40 → 20 → 10 µm.</li><li>Control: retirar aislamiento y prueba de oclusión.</li></ol>`},
+{w:10,t:"¿Qué es?",q:"¿Qué es un contacto prematuro y qué consecuencias tiene?",a:`<p>Es el <b>primer contacto</b> al cerrar la boca sin forzar, en la posición más retruida. Desvía la mandíbula fuera de la línea media y afecta todo el sistema masticatorio: masetero y temporal del mismo lado, ambos pterigoideos y el ligamento capsular del lado opuesto. Se elimina con fresas de grano fino o laminadas de 30 hojas.</p>`},
+{w:10,t:"Caso clínico",q:"Paciente con un diastema de 2 mm entre incisivos centrales y otro con uno de 6 mm. ¿Qué especialidad resuelve cada caso?",a:`<ul><li><b>2 mm</b> (pequeño, menor de 3 mm): <b>operatoria dental</b>.</li><li><b>6 mm</b> (grande, mayor de 5 mm): <b>ortodoncia</b>.</li></ul><p class="note">Medianos (3–5 mm): prótesis u ortodoncia.</p>`},
+{w:10,t:"Describa",q:"Describa las características de una preparación clase IV y clase V.",a:`<ul><li><b>Clase IV:</b> compromiso del ángulo incisal; necesita retenciones mecánicas internas y protocolo de grabado ácido.</li><li><b>Clase V:</b> por caries, abrasión o erosión; aislamiento absoluto; pared axial convexa, paredes ligeramente expulsivas, ángulo cavosuperficial biselado de forma cóncava; retenciones adicionales en paredes incisal y gingival.</li></ul>`},
+{w:10,t:"Función",q:"¿Para qué sirve la llave de silicona en restauraciones anteriores?",a:`<p>Simplifica y optimiza el contorno anatómico, <b>facilita la inserción de la primera capa</b> (la palatina) y minimiza el acabado.</p>`},
+{w:10,t:"Mencione",q:"Mencione los tipos de extensión final de una cavidad.",a:`<p>Por higiene, preventiva, por resistencia, por estética, por conveniencia, por cierre marginal y por instrumentación.</p>`},
+// ===== SEMANA 11: INCRUSTACIONES =====
+{w:11,t:"¿Qué es?",q:"¿Qué es una incrustación?",a:`<p>Restauración <b>indirecta</b> para dientes posteriores con caries leve a moderada o fracturas que no requieren corona. Es conservadora y estética, se une con <b>cementos a base de resina</b>, requiere menos desgaste que una corona y es biocompatible.</p>`},
+{w:11,t:"Clasificación",q:"Clasifique las incrustaciones según su preparación.",a:`<ul><li><b>Inlay (intracoronaria):</b> dentro de la estructura dentaria; ej. clase I o II sin protección de cúspides.</li><li><b>Onlay (extracoronaria):</b> cubre cúspides y/u otras caras; ej. MOD con protección cuspídea.</li><li><b>Overlay/endocrown (extracoronaria total):</b> envuelve caras axiales y oclusales.</li></ul>`},
+{w:11,t:"Clasificación",q:"Clasifique las incrustaciones según el material.",a:`<ul><li><b>Metálicas:</b> generalmente oro (cumple todo menos la estética); también plata-paladio y plata-estaño.</li><li><b>Poliméricas:</b> polimerizadas con temperatura y presión; buena estética; cemento de resina.</li><li><b>Cerámicas:</b> excelente estética, pero material extremadamente duro.</li></ul>`},
+{w:11,t:"Mencione",q:"Mencione las indicaciones de las incrustaciones estéticas.",a:`<ul><li>Necesidad de restauración estética y adhesiva.</li><li>Alérgicos a metales.</li><li>Dientes con endodoncia debilitados (alternativa a corona).</li><li>Dientes donde es difícil lograr forma retentiva.</li><li>Cúspides fracturadas.</li><li>Tratamiento completo de superficies oclusales.</li></ul>`},
+{w:11,t:"Mencione",q:"Mencione las contraindicaciones de las incrustaciones.",a:`<ul><li>Restauraciones metálicas en los antagonistas.</li><li>Hábitos parafuncionales.</li><li>Gran destrucción coronaria, poca retención y poco esmalte.</li><li>Margen infragingival que impide controlar la humedad (considerar gingivoplastia o contraindicar).</li></ul>`},
+{w:11,t:"Explique",q:"Mencione tres ventajas y tres desventajas de la restauración indirecta frente a la directa.",a:`<p><b>Ventajas:</b> estética; calidad controlada por el técnico; más estable que la resina; se pueden usar tintes; mejor para restauraciones grandes; mejor anatomía.</p><p><b>Desventajas:</b> más costosa; requiere laboratorio; más abrasiva con el antagonista; acabado más meticuloso; equipo especial; <b>dos sesiones</b>.</p>`},
+{w:11,t:"Describa",q:"Describa las características de la preparación para incrustación estética.",a:`<ul><li><b>Sin biseles</b> (evitan fracturas).</li><li>Paredes <b>divergentes ~15°</b>.</li><li>Cajas proximales redondeadas, sin ranuras.</li><li>Ángulos internos redondeados; márgenes supragingivales.</li><li>Espesor mínimo <b>2 mm</b>.</li><li>Sin áreas frágiles (esmalte sin soporte).</li><li>El borde no debe quedar bajo un contacto oclusal.</li></ul>`},
+{w:11,t:"Caso clínico",q:"Primer molar con cavidad MOD amplia y cúspides debilitadas que hay que proteger. ¿Qué tipo de incrustación indica?",a:`<p><b>Onlay</b>: extracoronaria, con cobertura de cúspides. (Un inlay no protege cúspides; un overlay envuelve todas las caras axiales y oclusales.)</p>`},
+{w:11,t:"Caso clínico",q:"Paciente bruxista con restauraciones metálicas en los dientes antagonistas solicita una incrustación cerámica. ¿Es buen candidato? ¿Por qué?",a:`<p><b>No.</b> Los hábitos parafuncionales pueden dañar la restauración y las restauraciones metálicas en el antagonista son contraindicación.</p>`},
+// ===== SEMANA 12: OCLUSIÓN =====
+{w:12,t:"¿Qué es?",q:"¿Qué es la oclusión?",a:`<p>Relación <b>estática y dinámica</b> de los maxilares a través de los dientes, por la acción coordinada y sincronizada de los músculos.</p><p class="note">Okeson: relación estática de los dientes, factor fundamental en todos los aspectos de la dentición. Dorland: “acto de cerrar”.</p>`},
+{w:12,t:"Mencione",q:"Mencione los factores que controlan la posición de los dientes.",a:`<ol><li><b>Fuerzas eruptivas.</b></li><li>Factores de alineación <b>intraarcada</b> (curva de Spee y curva de Wilson).</li><li>Factores de alineación <b>interarcada</b> (contactos dentarios en plano sagital y frontal).</li></ol>`},
+{w:12,t:"Describa",q:"Describa los contactos interarcada en el plano sagital y en sentido vestibulolingual.",a:`<ul><li><b>Sagital:</b> en las vertientes cuspídeas: <b>paradores y equilibradores</b>.</li><li><b>Vestibulolingual:</b> contacto <b>A</b> (cúspide de corte superior con estampadora inferior), <b>B</b> (entre dos estampadoras), <b>C</b> (estampadora superior con cúspide de corte inferior).</li></ul>`},
+{w:12,t:"Mencione",q:"Mencione los tipos de oclusión.",a:`<p>Ideal, habitual, fisiológica, patológica y terapéutica.</p>`},
+{w:12,t:"Mencione",q:"Mencione las seis características de la oclusión ideal.",a:`<ol><li>Coincidencia entre <b>relación céntrica (RC)</b> y <b>máxima intercuspidación (MI)</b>.</li><li>Oclusión <b>mutuamente compartida</b>.</li><li>Contactos de <b>cúspide a reborde o cúspide a fosa</b>.</li><li><b>Guía anterior</b> incisiva (desocluye posteriores en protrusión) y canina.</li><li>Fuerzas a lo largo del <b>eje longitudinal</b> de los dientes.</li><li>Oclusión <b>mutuamente protegida</b>.</li></ol>`},
+{w:12,t:"¿Qué es?",q:"¿Qué es la oclusión habitual y qué la caracteriza?",a:`<p>Posición mandibular de <b>máxima intercuspidación</b> o mayor número de contactos.</p><ul><li>No hay coincidencia entre RC y OH → <b>deslizamiento en céntrica</b>; no existe oclusión céntrica.</li><li><b>Contacto retrusivo:</b> el primer contacto en RC produce el deslizamiento. El <b>90%</b> de personas tiene esta discrepancia.</li></ul>`},
+{w:12,t:"Describa",q:"Describa la oclusión fisiológica.",a:`<p>Ausencia de sintomatología dolorosa, dentro de un rango de adaptación (equilibrio funcional). “<b>Comfort</b>”.</p><ul><li>Estabilidad oclusal; masticación y habla satisfactorias.</li><li>Puede haber maloclusión, sin parafunción marcada.</li><li>Puede presentar contactos cúspide a cúspide.</li><li>Guía anterior que cumple sus mínimas funciones.</li></ul>`},
+{w:12,t:"Describa",q:"Describa la oclusión patológica y mencione cinco características.",a:`<p>Alteración del rango de adaptación: signos y síntomas por cargas anormales. “<b>Discomfort</b>”.</p><ol><li>Condiciones patológicas; puede haber TTM; necesita tratamiento.</li><li>Inestabilidad oclusal, migraciones, colapso posterior.</li><li><b>Contacto prematuro</b> que genera patología y trauma oclusal.</li><li>Facetas de desgaste severo, abfracciones, atrición.</li><li>Ausencia de guía anterior.</li></ol>`},
+{w:12,t:"Mencione",q:"¿Qué es la oclusión terapéutica y cuáles son sus esquemas?",a:`<p>Producto de la <b>rehabilitación oral</b>; busca una oclusión mutuamente compartida y protegida.</p><p>Esquemas: oclusión <b>balanceada bilateral</b>, <b>balanceada unilateral o función de grupo</b>, y <b>mutuamente protegida u orgánica</b>.</p>`},
+{w:12,t:"Caso clínico",q:"Paciente con dolor, facetas de desgaste severo, abfracciones, migración dentaria y sin guía anterior. ¿Qué tipo de oclusión presenta?",a:`<p><b>Oclusión patológica</b>: discomfort, dolor y signos evidentes de alteración. Necesita tratamiento.</p>`},
+// ===== SEMANA 13: ANÁLISIS FACIAL Y SONRISA =====
+{w:13,t:"Clasificación",q:"Mencione los biotipos faciales y clasifique el perfil facial.",a:`<ul><li><b>Biotipos:</b> braquifacial (horizontal), mesofacial (equilibrado), dolicofacial (vertical).</li><li><b>Perfil recto:</b> ~170°.</li><li><b>Convexo:</b> menor a 170°; retrognatismo.</li><li><b>Cóncavo:</b> mayor a 180°; prognatismo.</li></ul>`},
+{w:13,t:"Explique",q:"Explique la proporción en quintos del rostro.",a:`<p>El ancho de la cara mide <b>cinco anchos oculares</b>. Se trazan paralelas a la línea sagital por los cantos internos y externos de los ojos y los puntos externos de la cara.</p><ul><li>Ancho de la <b>nariz</b> = distancia entre cantos internos.</li><li>Ancho de la <b>boca</b> = distancia entre ambos iris.</li></ul>`},
+{w:13,t:"Clasificación",q:"Clasifique la curva incisal.",a:`<ul><li><b>Convexa:</b> distanciada (sin contacto con el labio inferior), al roce (leve fricción) y encubridora (íntimo contacto).</li><li><b>Plana:</b> desgaste en vértices de caninos y bordes incisales.</li><li><b>Inversa:</b> variación de la plana, sin desgaste de caninos.</li></ul>`},
+{w:13,t:"Clasificación",q:"Clasifique la línea de sonrisa.",a:`<ul><li><b>Baja:</b> menos del 75% de exposición dentaria; pacientes ancianos.</li><li><b>Media:</b> 75–100% de exposición con papilas interdentales visibles.</li><li><b>Alta:</b> exposición total de los dientes y encía menor a 3 mm.</li></ul>`},
+{w:13,t:"¿Qué es?",q:"¿Qué es el corredor bucal y qué evalúa?",a:`<p>Espacio oscuro entre la comisura labial y la cara distal del diente más posterior visible. Evalúa la alineación de los posteriores con la curvatura de la sonrisa; si no están alineados se ve un espacio negro. Puede ser ancho, normal o ausente.</p><p class="note">Ancho de sonrisa: 6–8, 10 o 12–14 dientes visibles.</p>`},
+{w:13,t:"Explique",q:"¿Cómo se determina la línea media dental?",a:`<p>Es el punto donde se unen los incisivos centrales. Se coloca <b>hilo dental entre el philtrum y la barbilla</b>, perpendicular a la línea bipupilar y al plano oclusal; el hilo debe dividir la papila de los centrales. Se compara con la línea media facial para ver desviación.</p>`},
+{w:13,t:"Describa",q:"Describa el contorno gingival y el zénit gingival.",a:`<ul><li><b>Contorno:</b> el margen de los centrales es más alto (apical) que el de los laterales y similar al de los caninos.</li><li><b>Zénit:</b> punto más apical del margen gingival; normalmente <b>desplazado hacia distal</b> por la inclinación radicular.</li></ul>`},
+{w:13,t:"Explique",q:"¿Qué indica el borde incisal del central, el lateral y el canino?",a:`<ul><li><b>Central → edad:</b> plano = vejez; redondeado = juventud.</li><li><b>Lateral → sexo:</b> convergente hacia la encía = feminidad; romo o cuadrado = masculinidad.</li><li><b>Canino → personalidad:</b> puntiagudo = agresividad; redondeado = pasividad.</li></ul>`},
+{w:13,t:"¿Qué es?",q:"¿Qué es el Diseño Digital de Sonrisa (DSD) y cuáles son sus pasos?",a:`<p>Protocolo que usa fotos, videos y tecnología 3D para planificar y <b>previsualizar la sonrisa</b> antes de tocar un diente.</p><ol><li>Escaneo y multimedia (fotos, videos, escaneo intraoral).</li><li>Análisis facial.</li><li>Simulación virtual.</li><li><b>Mock-up</b> (maqueta física en boca).</li></ol>`},
+{w:13,t:"Mencione",q:"Mencione las fotografías necesarias para el Diseño Digital de Sonrisa.",a:`<ol><li>Frontal.</li><li>Frontal sonriendo.</li><li>Frontal sonrisa máxima.</li><li>Frontal con retractores.</li><li>Frontal dientes en oclusión.</li><li>Frontal dientes separados.</li><li>Fotografía 12 horas.</li></ol>`},
+{w:13,t:"¿Qué es?",q:"¿Qué son las troneras gingivales e incisales?",a:`<ul><li><b>Gingivales:</b> espacio de la papila; su presencia da sensación de salud y belleza.</li><li><b>Incisales:</b> espacio triangular entre el punto de contacto, el plano oclusal y las caras proximales; ascienden hacia distal, típicas de dientes jóvenes; se pierden con el desgaste.</li></ul>`},
+// ===== SEMANA 14: CARILLAS =====
+{w:14,t:"Explique",q:"¿Cuándo están indicadas las restauraciones adhesivas directas y cuándo las indirectas en el sector anterior?",a:`<ul><li><b>Directas:</b> cavidades medianas a pequeñas (clase III), clase IV con guía de silicona o mano alzada, cierre de diastemas pequeños, pequeñas alteraciones de forma o color, correcciones post-ortodoncia.</li><li><b>Indirectas:</b> cavidades extensas (clase IV con exposición pulpar), carillas extensas, <b>grandes cambios de color</b> (tetraciclina), grandes alteraciones de forma (amelogénesis o dentinogénesis imperfecta).</li></ul>`},
+{w:14,t:"Mencione",q:"Mencione las contraindicaciones de las restauraciones adhesivas directas.",a:`<ul><li>Cavidades extensas (clase IV definitivas con exposición pulpar).</li><li>Movilidad dental con sangrado.</li><li>Grandes cambios de color o forma.</li><li>Realizarlas <b>antes del clareamiento</b>.</li></ul>`},
+{w:14,t:"Indique",q:"Indique el protocolo restaurador general de las carillas directas.",a:`<ol><li>Profilaxis.</li><li>Selección del color.</li><li>Selección de la resina.</li><li>Anestesia.</li><li>Aislamiento.</li><li>Preparación y protección de dientes adyacentes.</li><li>Acabado de la preparación.</li><li>Sistema adhesivo.</li><li>Restauración.</li><li>Acabado y pulido.</li></ol>`},
+{w:14,t:"Clasificación",q:"Clasifique las carillas según el material y el método. Mencione las terminaciones incisales/palatinas.",a:`<ul><li><b>Resina compuesta:</b> directa (mano alzada) o indirecta (en modelo).</li><li><b>Porcelana:</b> indirecta.</li><li><b>Otros (cerómeros):</b> indirecta.</li></ul><p><b>Terminaciones:</b> tipo ventana (sin reducir el borde incisal), tipo pluma (desgaste incisal 1 mm) y chanfer o solapa tipo overlap (desgaste 2 mm).</p>`},
+{w:14,t:"Mencione",q:"Mencione ventajas, limitaciones y cuidados de las carillas de resina compuesta.",a:`<ul><li><b>Ventajas:</b> sin tallados agresivos, reversibles, resultado inmediato, económicas, reparación inmediata.</li><li><b>Limitaciones:</b> menos resistentes en grandes reconstrucciones, más porosas (cambian de color), <b>vida media de 7 años</b>.</li><li><b>Cuidados:</b> moderar colorantes, revisión y pulido anual, buena higiene, evitar hábitos.</li></ul>`},
+{w:14,t:"Indique",q:"Indique la reducción dentaria de una carilla convencional y de una carilla fina.",a:`<ul><li><b>Convencional:</b> cervical 0.3–0.5 mm, vestibular 0.5–0.7 mm, incisal 1.2–2 mm (1.5–2 mm en el esquema).</li><li><b>Fina:</b> vestibular y cervical 0.3–0.5 mm; incisal 0.4–0.5 mm.</li></ul>`},
+{w:14,t:"Mencione",q:"Mencione las indicaciones y contraindicaciones de las carillas indirectas.",a:`<p><b>Indicaciones:</b> estéticas (color, posición, superficie, diastemas no mayores a 1 mm), anatómicas (hipoplasias, microdoncias, conoides, fracturas, atrición, abrasión, bulimia) y funcionales (guías anterior y canina).</p><p><b>Contraindicaciones:</b> estéticas (superar lo permitido), funcionales (<b>bruxismo</b>) y otras (mala higiene, hábitos, alto riesgo de caries).</p>`},
+{w:14,t:"Mencione",q:"Mencione las desventajas de las carillas de porcelana.",a:`<ul><li>Técnica clínica más compleja; varias sesiones.</li><li>Laboratorio complejo.</li><li>Fragilidad relativa; difícil reparación.</li><li>Técnica adhesiva compleja.</li><li>Irreversible.</li><li>No se puede cambiar el color una vez cementada.</li></ul>`},
+{w:14,t:"Indique",q:"Indique el protocolo de cementado de una carilla indirecta.",a:`<ol><li><b>Silano</b> en la superficie interna por 1 min y secar.</li><li>Diente: <b>ácido ortofosfórico 37% por 30 s</b>, lavar y primer (si hay dentina expuesta se omite el grabado).</li><li>Cemento resinoso en la restauración; asentar siguiendo el eje de inserción con suave presión.</li><li>Eliminar excesos con explorador.</li><li>Fotopolimerizar <b>90 s palatino y 60 s vestibular</b>, alternando; revisar con hilo dental.</li><li>Verificación oclusal y ajustes.</li></ol>`},
+{w:14,t:"Caso clínico",q:"Paciente con tinción severa por tetraciclina en anteriores pide mejorar su estética. ¿Restauración directa o indirecta? ¿Por qué?",a:`<p><b>Indirecta</b> (carillas): los <b>grandes cambios de color</b> son indicación de indirectas y contraindicación de directas.</p>`},
+// ===== SEMANA 15: CLAREAMIENTO Y MICROABRASIÓN =====
+{w:15,t:"Explique",q:"¿Cuál es el objetivo del clareamiento y qué agentes se usan en consultorio y en casa?",a:`<p>Reducir la tonalidad de los dientes para que sean más claros y brillantes.</p><ul><li><b>Consultorio:</b> peróxido de hidrógeno 5–38% o peróxido de carbamida 30, 35 o 44%.</li><li><b>Ambulatorio:</b> concentraciones bajas (HP 3–10% / carbamida 10–35% en una diapositiva; HP 2–15% / carbamida 10–16% en otra).</li></ul><p>El peróxido de carbamida = <b>peróxido de hidrógeno + urea</b>.</p>`},
+{w:15,t:"Explique",q:"¿Cuál es la diferencia entre discromías intrínsecas y extrínsecas? Dé ejemplos.",a:`<ul><li><b>Intrínsecas:</b> en el interior o estructura interna del diente: edad, tetraciclinas, fluorosis, hipoplasia, ictericia, porfiria, caries, restauraciones, adelgazamiento del esmalte.</li><li><b>Extrínsecas:</b> en la superficie: biopelícula, <b>clorhexidina</b> (marrón), <b>taninos</b> (té, café), bacterias cromógenas, <b>cigarrillo</b> (alquitrán).</li></ul>`},
+{w:15,t:"Clasificación",q:"Clasifique las discromías congénitas y adquiridas, con su color.",a:`<ul><li><b>Congénitas:</b> hipoplasia del esmalte (castaño-blanco opaco), dentinogénesis imperfecta (amarillo-marrón).</li><li><b>Adquiridas pre-eruptivas:</b> ictericia (verde-marrón), eritroblastosis fetal (castaña), tetraciclinas tipo I amarillas, II amarillo oscuro, III azul, IV oscuro.</li><li><b>Post-eruptivas:</b> traumatismos (oscuro), colorantes, envejecimiento (amarillo), reabsorciones internas, iatrogenia.</li></ul>`},
+{w:15,t:"Mencione",q:"Mencione las contraindicaciones y precauciones del clareamiento.",a:`<p><b>Contraindicaciones:</b> caries abiertas, restauraciones con microfiltración, patologías periodontales, <b>menores de 12 años</b>.</p><p><b>Precauciones:</b> buena higiene, evitar ácidos y productos que manchen (café, té, colas, vino tinto).</p>`},
+{w:15,t:"Mencione",q:"Mencione cinco complicaciones del clareamiento.",a:`<ul><li>Radicales libres (mutagénico, potenciado en fumadores).</li><li><b>Sensibilidad pulpar.</b></li><li>Reabsorciones externas en raíz expuesta.</li><li>Menor dureza de materiales restauradores.</li><li>Alteración de lengua y flora oral; irritación gástrica si se ingiere; abuso del paciente; longevidad deficiente.</li></ul>`},
+{w:15,t:"Describa",q:"Describa la técnica de clareamiento ambulatorio.",a:`<ul><li>Impresiones, modelos y <b>cubetas individuales</b> termoplásticas recortadas 2 mm del límite cervical.</li><li>Gel solo en caras <b>vestibulares</b>.</li><li>1 h, 3 veces al día, o toda la noche.</li><li>Esperar <b>7–10 días</b> antes de hacer adhesión (eliminar el oxígeno del esmalte).</li></ul>`},
+{w:15,t:"Describa",q:"Describa los pasos del clareamiento en consultorio.",a:`<ol><li>Selección del color y retractor labial.</li><li>Barrera gingival (Top Dam): 3 mm de ancho, 1 mm de espesor, fotopolimerizar 20 s cada 3 piezas.</li><li>Gel en proporción <b>3:1</b> (15 gotas de peróxido + 5 de espesante para 20 dientes).</li><li>15 min por aplicación (cambia de rojo carmín a verde claro); <b>3 aplicaciones</b> con descansos de 15 min; luz opcional.</li><li>Aspirar, lavar, retirar barrera.</li><li>Neutralizante (<b>catalasa</b>) y desensibilizante (KF 2% por 10 min).</li><li>Pulido con pasta de diamante.</li></ol>`},
+{w:15,t:"Describa",q:"Describa el clareamiento interno y el walking bleach. ¿Cuándo está contraindicado?",a:`<ul><li><b>Interno:</b> rectificar cámara; desobturar 3 mm a nivel cervical; tapón de CaOH₂/ionómero; peróxido de hidrógeno 35% (puede ir con perborato de sodio), sellar, 20–30 min.</li><li><b>Walking bleach:</b> geles 10–15%, sellar, cita a los 7 días, repetir si es necesario; neutralizar con hidróxido de calcio 1 semana; obturación definitiva.</li><li><b>Contraindicado:</b> conductos mal sellados; piezas con cementos, plata o yodoformo.</li></ul>`},
+{w:15,t:"¿Qué es?",q:"¿Qué es la microabrasión y cuáles son sus indicaciones y contraindicaciones?",a:`<p>Técnica mecánica y química que elimina el esmalte superficial defectuoso o pigmentado, en lesiones de <b>hasta 0.2 mm</b> de profundidad.</p><ul><li><b>Indicaciones:</b> manchas hipoplásicas superficiales, <b>fluorosis superficial</b>, hipo o hipermineralización.</li><li><b>Contraindicaciones:</b> fluorosis severa, amelogénesis imperfecta, manchas internas profundas, <b>tetraciclina</b>, oscurecimiento posterior a tratamiento.</li></ul>`},
+{w:15,t:"Describa",q:"¿Qué es el Opalustre y cómo se aplica?",a:`<p>Suspensión de <b>ácido clorhídrico al 6.6%</b> con micropartículas de <b>carburo de silicio</b>: remoción química + abrasión mecánica.</p><ol><li>Registrar color y fotos.</li><li>Proteger tejidos con dique (± barrera).</li><li>2–3 dientes a la vez, capa de 1 mm con copa a <b>500 rpm por 60 s</b>, presión moderada a fuerte.</li><li>Aspirar, enjuagar, evaluar y repetir.</li><li>Gel de <b>flúor</b> al final.</li></ol>`},
+{w:15,t:"Caso clínico",q:"Paciente de 22 años con manchas blancas superficiales por fluorosis leve en incisivos. ¿Qué tratamiento indica?",a:`<p><b>Microabrasión</b> (Opalustre): fluorosis superficial con lesión menor a 0.2 mm. Se puede complementar con clareamiento.</p>`},
+{w:15,t:"Caso clínico",q:"Paciente terminó su clareamiento y quiere hacerse resinas en anteriores ese mismo día. ¿Qué le indica?",a:`<p>Que <b>espere</b>: el oxígeno residual afecta la adhesión. Mínimo <b>7–10 días</b> (clareamiento ambulatorio) y se recomiendan <b>dos semanas</b> antes de restauraciones estéticas para asegurar adhesión y estabilidad del color.</p>`}
+];
+const parts={9:"Parte I · Aislamiento absoluto (Semana 9)",10:"Parte II · Restauraciones directas e ionómero (Semana 10)",11:"Parte III · Incrustaciones (Semana 11)",12:"Parte IV · Oclusión (Semana 12)",13:"Parte V · Análisis facial y sonrisa (Semana 13)",14:"Parte VI · Carillas (Semana 14)",15:"Parte VII · Clareamiento y microabrasión (Semana 15)"};
+const PER={9:3,10:3,11:3,12:3,13:3,14:2,15:3};
+const K='examen-restauradora-s9-15-v1';
+const $=id=>document.getElementById(id);
+function draw(prev){
+ const used=new Set(prev||[]);let out=[];
+ for(const w in PER){
+  const pool=Q.map((q,i)=>i).filter(i=>Q[i].w==w);
+  const fresh=pool.filter(i=>!used.has(i)),old=pool.filter(i=>used.has(i));
+  const sh=a=>a.sort(()=>Math.random()-.5);
+  out=out.concat(sh(fresh).concat(sh(old)).slice(0,PER[w]).sort((a,b)=>a-b));
+ }
+ return out;
+}
+const blank=ids=>({ids,ans:ids.map(()=>''),done:false,g:ids.map(()=>null),peek:ids.map(()=>false),seen:[]});
+let st=null;
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.ids&&s.ids.length===20&&s.ids.every(i=>Q[i]))st=s}catch(e){}
+if(!st)st=blank(draw());
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+let E=[];
+function build(){
+ E=st.ids.map(i=>Q[i]);let html='',last=0;
+ E.forEach((q,i)=>{if(q.w!==last){html+=`<h2>${parts[q.w]}</h2>`;last=q.w}
+ html+=`<div class="qq" id="q${i}"><div class="qh"><span class="n">${i+1}</span><p class="qt">${q.q}</p></div><span class="tag">${q.t}</span>
+<textarea id="a${i}" aria-label="Respuesta ${i+1}" placeholder="Escribe tu respuesta…"></textarea>
+<button class="btn alt peek" data-p="${i}" style="margin-top:10px;width:100%">Ver respuesta</button>
+<div class="ideal"><h3>Respuesta ideal</h3>${q.a}</div>
+<div class="grade" role="group" aria-label="Califica la pregunta ${i+1}"><button class="g" data-i="${i}" data-v="1">Correcta</button><button class="g" data-i="${i}" data-v=".5">Incompleta</button><button class="g" data-i="${i}" data-v="0">Incorrecta</button></div></div>`});
+ $('exam').innerHTML=html;
+ E.forEach((q,i)=>{const t=$('a'+i);t.value=st.ans[i];t.oninput=()=>{st.ans[i]=t.value;save();stat()}});
+ document.querySelectorAll('.peek').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;st.peek[i]=!st.peek[i];save();paint()});
+ document.querySelectorAll('.g').forEach(b=>b.onclick=()=>{st.g[+b.dataset.i]=+b.dataset.v;save();paint()});
+ paint();
+}
+function stat(){
+ if(!st.done){const n=st.ans.filter(a=>a.trim()).length;$('stat').innerHTML=`Respondidas <b>${n}</b> de 20`;return}
+ const gr=st.g.filter(v=>v!==null),pts=gr.reduce((a,b)=>a+b,0);
+ $('stat').innerHTML=`Nota: <b>${pts}</b> / 20 · calificadas ${gr.length} de 20`;
+}
+function weak(){
+ const box=$('weak');
+ if(!st.done||st.g.some(v=>v===null)){box.classList.add('hide');return}
+ const by={};E.forEach((q,i)=>{by[q.w]=by[q.w]||[0,0];by[q.w][0]+=st.g[i];by[q.w][1]++});
+ const low=Object.keys(by).filter(w=>by[w][0]/by[w][1]<.7);
+ box.innerHTML=`<h3>Qué repasar</h3>`+(low.length?`<p>Saliste más floja en:</p><ul>${low.map(w=>`<li>${parts[w].split('· ')[1]}: ${by[w][0]} de ${by[w][1]}</li>`).join('')}</ul>`:`<p>¡Bien en todas las semanas! Prueba con <b>Otro examen</b> para ver preguntas nuevas.</p>`);
+ box.classList.remove('hide');
+}
+function paint(){
+ E.forEach((q,i)=>{$('q'+i).classList.toggle('done',st.done||st.peek[i]);$('a'+i).readOnly=st.done;const p=document.querySelector(`[data-p="${i}"]`);p.classList.toggle('hide',st.done);p.textContent=st.peek[i]?'Ocultar respuesta':'Ver respuesta'});
+ document.querySelectorAll('.g').forEach(b=>b.setAttribute('aria-pressed',st.g[+b.dataset.i]===+b.dataset.v));
+ $('submit').classList.toggle('hide',st.done);$('reset').classList.toggle('hide',!st.done);$('again').classList.toggle('hide',!st.done);
+ $('sure').classList.add('hide');$('cancel').classList.add('hide');$('after').classList.toggle('hide',!st.done);
+ stat();weak();
+}
+$('submit').onclick=()=>{$('submit').classList.add('hide');$('sure').classList.remove('hide');$('cancel').classList.remove('hide');
+ const n=st.ans.filter(a=>!a.trim()).length;$('stat').innerHTML=n?`Te faltan <b>${n}</b> por responder. ¿Entregar igual?`:'¿Entregar el examen?'};
+$('cancel').onclick=paint;
+$('sure').onclick=()=>{st.done=true;save();paint();window.scrollTo({top:0,behavior:'smooth'})};
+$('again').onclick=()=>{const seen=st.seen;st=blank(st.ids);st.seen=seen;save();build();window.scrollTo({top:0})};
+$('reset').onclick=()=>{let seen=[...new Set((st.seen||[]).concat(st.ids))];if(seen.length>=Q.length)seen=[];const ids=draw(seen);st=blank(ids);st.seen=seen;save();build();window.scrollTo({top:0})};
+$('copy').onclick=async()=>{
+ const txt=E.map((q,i)=>`${i+1}. ${q.q}${st.peek[i]?' [vio la respuesta]':''}\nRespuesta: ${st.ans[i].trim()||'(sin responder)'}`).join('\n\n');
+ try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent='Copiado. Pégalo en un mensaje para enviarlo.'}
+ catch(e){const b=$('copyBox');b.value=txt;b.classList.remove('hide');b.select();$('copyMsg').textContent='Selecciona el texto de abajo y cópialo.'}
+};
+build();
+}
+</script></body></html>
